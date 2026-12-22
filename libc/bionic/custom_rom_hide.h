@@ -1,6 +1,7 @@
 /*
  * Copyright (C) 2025-2026 AxionOS
  * Copyright (C) 2026 VoltageOS
+ * Copyright (C) 2026 Los-Refined
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -50,7 +51,8 @@ int custom_rom_hide_filter_sepolicy(const char* path);
 
 bool custom_rom_hide_should_spoof_prop(const char* name, char* value);
 bool custom_rom_hide_should_hide_prop(const char* name);
-const char* custom_rom_hide_get_prop_override(const char* name);
+// buffer must hold PROP_VALUE_MAX bytes; a dynamic result remains valid while buffer lives.
+const char* custom_rom_hide_get_prop_override(const char* name, char* buffer);
 
 ssize_t custom_rom_hide_readlinkat_post(int dirfd, const char* path, char* buf,
                                          size_t size, ssize_t ret);
